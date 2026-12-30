@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Rayan7.Tech منصة فحص وتشخيص اللابتوبات قبل الشراء، باختبارات تفاعلية وتحليل Windows وبيانات SMART المتاحة.">
+<title>Rayan7.Tech | فحص اللابتوب قبل الشراء</title>
+<style>
+:root{--ink:#20243a;--muted:#73788c;--line:#e8e9f1;--bg:#f7f8fc;--white:#fff;--purple:#7657d8;--purple2:#eee9ff;--blue:#4b83db;--blue2:#eaf2ff;--green:#239b78;--green2:#e8f7f1;--red:#d45c6c;--amber:#b77a25;--shadow:0 12px 36px rgba(39,35,78,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;font-size:21px;letter-spacing:-.5px;direction:ltr;color:#26243b}.brand span{color:var(--purple)}.navlinks{display:flex;align-items:center;gap:22px}.navlinks a{font-size:13px;color:var(--muted);text-decoration:none}.navlinks a:hover{color:var(--purple)}.ig{background:var(--purple2);color:var(--purple);padding:8px 13px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:bold}
+.hero{padding:55px 0 28px;text-align:center}.eyebrow{display:inline-block;color:var(--purple);background:var(--purple2);border-radius:30px;padding:5px 13px;font-size:12px;font-weight:bold}.hero h1{font-size:clamp(27px,4vw,43px);line-height:1.35;margin:14px 0 8px}.hero h1 span{color:var(--purple)}.hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:15px}.hero-actions{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{border:0;border-radius:11px;padding:11px 17px;font-weight:bold;font-size:13px;transition:.2s}.primary{background:var(--purple);color:white;box-shadow:0 6px 16px #7657d833}.primary:hover{background:#6545c6;transform:translateY(-1px)}.secondary{background:var(--blue2);color:#356dbd}.plain{background:#f1f2f7;color:#51566a}.danger{background:#fff0f1;color:var(--red)}.small{padding:7px 11px;font-size:12px}
+.grid{display:grid;grid-template-columns:1.55fr .85fr;gap:18px;margin:18px 0 50px}.panel,.card{background:var(--white);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.panel{padding:21px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}.sub{color:var(--muted);font-size:12px;margin:3px 0 0}.tabs{display:flex;gap:6px;background:#f5f5fa;padding:4px;border-radius:10px}.tabs button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:7px 10px;border-radius:8px}.tabs button.active{background:white;color:var(--purple);box-shadow:0 2px 7px #25204412}
+.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.test{border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0}.test-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.test-name{font-size:13px;font-weight:bold}.test-icon{width:32px;height:32px;border-radius:10px;background:var(--purple2);color:var(--purple);display:grid;place-items:center;font-size:16px}.test p{font-size:11px;color:var(--muted);margin:7px 0 10px;min-height:36px}.test button{font-size:11px;padding:7px 10px}.state{font-size:10px;color:var(--muted);margin-top:7px}.state.ok{color:var(--green)}.state.warn{color:var(--amber)}.state.bad{color:var(--red)}
+.score{text-align:center;padding:23px}.score-ring{width:142px;height:142px;border-radius:50%;margin:13px auto 10px;display:grid;place-items:center;background:conic-gradient(var(--purple) 0deg,#eceaf5 0deg);position:relative}.score-ring:before{content:"";position:absolute;inset:10px;border-radius:50%;background:white}.score-value{position:relative;font-size:34px;font-weight:900;line-height:1.2}.score-value small{font-size:12px;color:var(--muted)}.status{font-weight:bold;font-size:14px}.score-note{font-size:11px;color:var(--muted);margin:6px 0 14px}.progress{height:7px;background:#eeeef4;border-radius:8px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--blue));transition:.3s}.summary-list{display:grid;gap:8px;text-align:right;margin-top:16px}.summary-row{display:flex;justify-content:space-between;gap:10px;font-size:11px;border-bottom:1px solid #f0f0f5;padding-bottom:7px}.summary-row b{font-weight:600}.summary-row span{color:var(--muted)}
+.info{margin:16px 0 0;padding:12px;border-radius:11px;background:#f5f7ff;color:#626b83;font-size:11px}.win-import{margin:18px 0 26px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.win-import h2{font-size:18px;margin:0 0 5px}.win-import p{font-size:12px;color:var(--muted);margin:4px 0 12px}.cmd{direction:ltr;text-align:left;background:#171b2a;color:#e7e9f4;padding:12px;border-radius:10px;font:12px/1.7 Consolas,monospace;overflow:auto}.win-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}.file-label{display:inline-flex;align-items:center;gap:8px}.win-result{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.win-item{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;min-width:0}.win-item b{display:block;color:var(--muted);font-size:10px}.win-item span{overflow-wrap:anywhere}.win-findings{grid-column:1/-1;border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:4px}.win-findings h3{font-size:13px;margin:0 0 8px}.win-finding{font-size:11px;padding:8px 10px;border-radius:8px;margin:6px 0;background:#fff8ec;color:#80591c}.win-finding.info{background:#f2f5ff;color:#52618a}.win-finding.good{background:#eaf7f1;color:#24785e}.win-warn{background:#fff8ec;color:#80591c;padding:10px;border-radius:9px;font-size:11px;margin-top:10px}@media(max-width:760px){.win-result{grid-template-columns:1fr}}.section{margin:40px 0}.section-title{text-align:center;margin-bottom:18px}.section-title h2{font-size:22px;margin:0}.section-title p{color:var(--muted);font-size:13px;margin:5px 0}.how{display:grid;grid-template-columns:1fr 1fr;gap:14px}.how .card{padding:19px}.how h3{font-size:15px;margin:8px 0}.how p,.how li{font-size:12px;color:var(--muted)}.how ul{padding-right:18px;margin:8px 0}
+.manual{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkline{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);padding:10px;border-radius:10px;font-size:12px}.checkline input{accent-color:var(--purple);margin-top:5px}.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.foot a{color:var(--purple);text-decoration:none}
+.modal{display:none;position:fixed;inset:0;background:#16152c99;z-index:30;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modal-box{background:white;border-radius:17px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0;font-size:16px}.x{border:0;background:#f2f2f6;border-radius:8px;width:32px;height:32px}.screen-test{height:220px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;margin:12px 0;color:#222}
+/* Full-display screen inspection */
+.screen-stage{position:relative;width:100%;height:min(68vh,620px);min-height:360px;background:#000;overflow:hidden;border-radius:12px;display:grid;place-items:center;color:#fff;isolation:isolate}
+.screen-stage:fullscreen{width:100vw;height:100vh;min-height:100vh;border-radius:0;margin:0;background:#000}
+.screen-stage:-webkit-full-screen{width:100vw;height:100vh;min-height:100vh;border-radius:0;margin:0}
+.screen-pattern{position:absolute;inset:0;display:grid;place-items:center;background:#000;color:#fff;font-size:clamp(14px,2vw,22px);font-weight:700;text-shadow:0 1px 5px #0008}
+.screen-toolbar{position:absolute;z-index:3;top:12px;left:12px;right:12px;display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;background:#101322d9;border:1px solid #ffffff35;border-radius:14px;backdrop-filter:blur(12px);transition:opacity .2s}
+.screen-toolbar button{border:1px solid #ffffff35;background:#ffffff18;color:#fff;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:bold}
+.screen-toolbar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.screen-toolbar .screen-exit{background:#b83d55;border-color:#b83d55}
+.screen-hint{position:absolute;z-index:2;bottom:18px;left:50%;transform:translateX(-50%);padding:7px 12px;border-radius:20px;background:#111827b8;color:#fff;font-size:11px;white-space:nowrap;pointer-events:none}
+.screen-stage.controls-hidden .screen-toolbar,.screen-stage.controls-hidden .screen-hint{opacity:0;pointer-events:none}
+@media(max-width:600px){.screen-stage{min-height:320px;height:60vh}.screen-toolbar{top:7px;left:7px;right:7px;gap:5px;padding:7px}.screen-toolbar button{padding:6px 8px;font-size:10px}}
+.keybox{padding:15px;border:1px dashed #c9c6d9;border-radius:10px;text-align:center;margin:10px 0}.key{display:inline-block;padding:6px 9px;margin:3px;border:1px solid #ddd;border-radius:6px;background:#fafafa;font-size:11px}.key.hit{background:var(--green2);border-color:var(--green);color:var(--green)}video{width:100%;max-height:280px;background:#171727;border-radius:10px;margin-top:10px}#cameraMsg{font-size:12px;color:var(--muted)}
+
+/* Rayan7.Tech modern visual refresh */
+:root{--ink:#171b32;--muted:#737b91;--line:#e7e9f2;--bg:#f4f6fb;--purple:#7052d5;--purple2:#f0ecff;--shadow:0 18px 48px rgba(35,29,76,.075)}
+body{background:radial-gradient(ellipse at 85% 0%,#eeeaff 0,transparent 34%),linear-gradient(180deg,#f8f9fd 0%,#f2f4fa 100%)}
+header{background:rgba(255,255,255,.9);backdrop-filter:blur(16px);box-shadow:0 5px 24px #27204a08}.nav{height:76px}.brand{font-size:clamp(21px,3vw,26px)}
+.hero{padding:64px 0 34px}.hero h1{letter-spacing:-.6px}.hero p{line-height:2}.eyebrow{padding:7px 15px;border:1px solid #e3dcff}
+.btn{border-radius:13px;padding:12px 18px}.primary{background:linear-gradient(135deg,#8062e5,#6446c6);box-shadow:0 9px 22px #7657d82b}.secondary{background:#edf3ff;color:#376dbb}.panel,.card,.win-import{border-radius:22px;border-color:#e9eaf2;box-shadow:var(--shadow)}.panel{padding:23px}.grid{gap:20px;align-items:start}.test{border-radius:16px;padding:15px;transition:transform .2s,border-color .2s,box-shadow .2s}.test:hover{transform:translateY(-2px);border-color:#d8d0f6;box-shadow:0 8px 22px #29204a0b}.test-icon{width:38px;height:38px;border-radius:13px}.score{position:relative;overflow:hidden}.score:before{content:"";position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#8062e5,#4e8ee5)}.score-ring{width:168px;height:168px;margin:18px auto 13px}.score-ring:before{inset:11px}.score-value{font-size:39px}.win-import{padding:24px}.cmd{border:1px solid #292f45;box-shadow:inset 0 1px 0 #ffffff0a}.info,.win-warn{line-height:1.9}.manual .checkline{background:#fff;border-radius:13px;padding:13px}.section{margin:52px 0}.how .card{border-radius:18px}.ig{padding:10px 15px;border-radius:12px}
+.battery-report{margin:0 0 22px;padding:18px;border:1px solid #e8e3fb;border-radius:18px;background:linear-gradient(145deg,#fbfaff,#f4f1ff)}.battery-report-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}.battery-report-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#e8e0ff;color:#6748c7;font-size:23px}.battery-report h3{font-size:16px;margin:0}.battery-report .sub{line-height:1.8}.battery-command{direction:ltr;text-align:left;background:#202438;color:#e9eaff;padding:12px;border-radius:11px;font:12px/1.7 Consolas,monospace;overflow-wrap:anywhere;margin:12px 0}.battery-report-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}.battery-report input[type=file]{max-width:100%;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px}.battery-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}.battery-metric{background:#fff;border:1px solid #e9e5f5;border-radius:12px;padding:12px}.battery-metric b{display:block;color:var(--muted);font-size:10px}.battery-metric strong{font-size:18px;display:block;margin-top:3px;overflow-wrap:anywhere}.battery-healthbar{height:9px;background:#e7e5ef;border-radius:20px;overflow:hidden;margin-top:12px}.battery-healthbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#28a47c,#7ac7a5);border-radius:20px}.battery-note{font-size:11px;color:#6e6686;margin:10px 0 0;line-height:1.8}.battery-status{font-size:12px;margin-top:10px;font-weight:bold}.battery-status.ok{color:var(--green)}.battery-status.warn{color:var(--amber)}
+@media(max-width:760px){.hero{padding:42px 0 25px}.panel{padding:16px}.win-import{padding:17px}.battery-report{padding:14px}.battery-metrics{grid-template-columns:1fr 1fr}.grid{margin-bottom:35px}}
+@media(max-width:420px){.battery-metrics{grid-template-columns:1fr}.battery-report-actions>*{width:100%;justify-content:center}.battery-report input[type=file]{width:100%}}
+@media(max-width:760px){.navlinks{display:none}.grid{grid-template-columns:1fr}.hero{padding-top:37px}.panel{padding:15px}.tests{gap:8px}.test{padding:10px}.test p{min-height:52px}.how{grid-template-columns:1fr}.manual{grid-template-columns:1fr}.score{order:-1}.foot{justify-content:center;text-align:center}}
+@media print{header,.hero-actions,.tabs,.test button,.report-actions,footer,.section:not(#manualSection){display:none!important}body{background:#fff}.wrap{width:100%}.grid{display:block;margin:0}.panel,.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.score{margin-top:15px}.test{break-inside:avoid}.test p{min-height:0}.manual{grid-template-columns:1fr 1fr}#manualSection{margin-top:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">Rayan7<span>.Tech</span></a><nav class="navlinks"><a href="#tests">الفحوصات</a><a href="#method">طريقة الفحص</a><a href="#manualSection">الفحص اليدوي</a><a href="#windowsScan">فحص Windows</a></nav><a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/_rayan____7/">Instagram ↗</a></div></header>
+<main class="wrap">
+<section class="hero"><span class="eyebrow">افحص قبل أن تدفع</span><h1>اشترِ بثقة، وافحص جهازك مع <span>Rayan7.Tech</span></h1><p>منصة متخصصة في فحص وتشخيص اللابتوبات عبر اختبارات المتصفح وبيانات Windows والفحوصات التفاعلية واليدوية.</p><div class="hero-actions"><a class="btn primary" href="#tests">ابدأ فحص الجهاز ↓</a><button class="btn secondary" id="printTop">طباعة التقرير</button></div></section>
+<section class="win-import" id="windowsScan"><h2>فحص Windows المتقدم <span class="eyebrow">CMD / PowerShell</span></h2><p>الموقع ملف واحد فقط. يجمع الأمر بيانات Windows المتاحة ثم يحللها الموقع لاستخراج مؤشرات البطارية والتخزين والأجهزة ذات الأخطاء؛ شغّله على اللابتوب ثم الصق JSON الناتج هنا. لا يمنح الموقع صلاحية تشغيل أوامر على جهازك عن بُعد.</p><div class="cmd" style="direction:ltr;text-align:left;white-space:pre-wrap">1. افتح Windows PowerShell على اللابتوب.
+2. انسخ الأمر أدناه والصقه ثم اضغط Enter.
+3. انسخ مخرجات JSON كاملة والصقها في الخانة التالية.</div><div class="cmd" style="margin-top:10px">CMD — لفتح PowerShell من موجه الأوامر:<br>powershell.exe -NoProfile -ExecutionPolicy Bypass</div><div class="win-actions"><button class="btn plain small" id="copyCMD">نسخ أمر فتح PowerShell من CMD</button></div><textarea id="psCommand" readonly rows="12" style="width:100%;direction:ltr;text-align:left;font:11px/1.5 Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8f9fc"></textarea><div class="win-actions"><button class="btn secondary small" id="copyPS">نسخ أمر الفحص</button></div><label style="display:block;font-weight:bold;font-size:13px;margin:14px 0 7px">نتيجة PowerShell (JSON)</label><textarea id="psOutput" rows="7" placeholder="الصق JSON الناتج من PowerShell هنا..." style="width:100%;direction:ltr;text-align:left;font:12px/1.5 Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:10px"></textarea><div class="win-actions"><button class="btn primary small" id="analyzePS">تحليل نتائج Windows</button><button class="btn plain small" id="clearPS">مسح</button></div><div id="windowsStatus" class="state">لم يتم استيراد تقرير Windows بعد.</div><div id="windowsResult" class="win-result"></div><div class="win-warn">الأمر يجمع معلومات للقراءة فقط ولا يشغّل اختبارات ضغط أو يصلح الأعطال. لا يكشف Windows كل قيم SMART أو دورات البطارية أو حرارة كل القطع؛ غياب البيانات لا يعني سلامة القطعة. لا تشغّل أوامر من مصدر غير موثوق.</div></section>
+<div class="grid">
+<section class="panel" id="tests"><div class="panel-head"><div><h2>اختبارات الجهاز</h2><p class="sub">شغّل الاختبار المناسب وراجع النتيجة قبل اتخاذ القرار.</p></div><div class="tabs"><button class="active" data-filter="all">الكل</button><button data-filter="auto">تلقائي</button><button data-filter="manual">تفاعلي</button></div></div>
+<div class="win-actions" style="margin:0 0 13px"><button class="btn primary" id="runSafeScan">⚡ ابدأ الفحص التلقائي الشامل</button><span class="sub" id="scanProgress" aria-live="polite">يشغّل الاختبارات الآمنة التي لا تحتاج إذناً أو تدخلاً.</span></div>
+<div class="tests" id="testsGrid">
+<article class="test" data-type="auto"><div class="test-top"><span class="test-name">البطارية</span><span class="test-icon">▰</span></div><p>قراءة مستوى الشحن وحالة الشحن عند دعم المتصفح.</p><button class="btn secondary small" data-test="battery">فحص البطارية</button><div class="state" id="s-battery">لم يتم الفحص</div></article>
+<article class="test" data-type="auto"><div class="test-top"><span class="test-name">المعالج CPU</span><span class="test-icon">◈</span></div><p>عرض عدد الأنوية المنطقي؛ لا يقيس الأداء أو سلامة المعالج.</p><button class="btn secondary small" data-test="cpu">قراءة المعلومات</button><div class="state" id="s-cpu">لم يتم الفحص</div></article>
+<article class="test" data-type="auto"><div class="test-top"><span class="test-name">ذاكرة RAM</span><span class="test-icon">▦</span></div><p>عرض تقدير ذاكرة الجهاز إن أتاح المتصفح هذه المعلومة.</p><button class="btn secondary small" data-test="ram">قراءة المعلومات</button><div class="state" id="s-ram">لم يتم الفحص</div></article>
+<article class="test" data-type="auto"><div class="test-top"><span class="test-name">التخزين</span><span class="test-icon">▤</span></div><p>تقدير مساحة التخزين المتاحة للموقع، وليس فحص القرص فعلياً.</p><button class="btn secondary small" data-test="storage">قراءة المعلومات</button><div class="state" id="s-storage">لم يتم الفحص</div></article>
+<article class="test" data-type="auto"><div class="test-top"><span class="test-name">أداء المعالج CPU</span><span class="test-icon">⚡</span></div><p>اختبار حسابي قصير ومحدود المدة داخل Web Worker؛ لا يقيس الحرارة أو سلامة السيليكون.</p><button class="btn secondary small" data-test="cpuBench">اختبار أداء CPU</button><div class="state" id="s-cpuBench">لم يتم الفحص</div></article>
+<article class="test" data-type="auto"><div class="test-top"><span class="test-name">اختبار RAM</span><span class="test-icon">▦</span></div><p>اختبار كتابة وقراءة ذاكرة مؤقتة بحد أقصى 32MB والتحقق من تطابق البيانات.</p><button class="btn secondary small" data-test="ramTest">اختبار الذاكرة</button><div class="state" id="s-ramTest">لم يتم الفحص</div></article>
+<article class="test" data-type="auto"><div class="test-top"><span class="test-name">اختبار التخزين المؤقت</span><span class="test-icon">▤</span></div><p>اختبار كتابة وقراءة بيانات مؤقتة في مساحة المتصفح، وليس قياساً مباشراً للقرص.</p><button class="btn secondary small" data-test="storageTest">اختبار القراءة والكتابة</button><div class="state" id="s-storageTest">لم يتم الفحص</div></article>
+<article class="test" data-type="auto"><div class="test-top"><span class="test-name">اختبار GPU / WebGL</span><span class="test-icon">◉</span></div><p>اختبار إنشاء سياق WebGL وتنفيذ إطارات رسم محدودة مع قياس الزمن.</p><button class="btn secondary small" data-test="gpuTest">اختبار الرسوميات</button><div class="state" id="s-gpuTest">لم يتم الفحص</div></article>
+<article class="test" data-type="manual"><div class="test-top"><span class="test-name">الشاشة والألوان</span><span class="test-icon">▣</span></div><p>اعرض ألواناً كاملة لاكتشاف البكسلات الميتة أو تفاوت الإضاءة بصرياً.</p><button class="btn secondary small" data-test="screen">ابدأ اختبار الشاشة</button><div class="state" id="s-screen">اختبار بصري يدوي</div></article>
+<article class="test" data-type="manual"><div class="test-top"><span class="test-name">لوحة المفاتيح</span><span class="test-icon">⌨</span></div><p>اضغط المفاتيح للتحقق من تسجيلها في المتصفح.</p><button class="btn secondary small" data-test="keyboard">اختبار الكيبورد</button><div class="state" id="s-keyboard">اختبار تفاعلي</div></article>
+<article class="test" data-type="manual"><div class="test-top"><span class="test-name">الصوت والسماعات</span><span class="test-icon">♫</span></div><p>شغّل نغمة قصيرة وتأكد من سماعها من السماعات.</p><button class="btn secondary small" data-test="sound">تشغيل صوت تجريبي</button><div class="state" id="s-sound">يتطلب تفاعلاً من المستخدم</div></article>
+<article class="test" data-type="manual"><div class="test-top"><span class="test-name">الكاميرا</span><span class="test-icon">◎</span></div><p>طلب إذن الكاميرا وعرض معاينة مباشرة دون تسجيل أو رفع.</p><button class="btn secondary small" data-test="camera">اختبار الكاميرا</button><div class="state" id="s-camera">يتطلب إذن الكاميرا</div></article>
+<article class="test" data-type="manual"><div class="test-top"><span class="test-name">الميكروفون</span><span class="test-icon">🎙</span></div><p>طلب إذن الميكروفون وعرض مستوى الإدخال؛ لا يتم تسجيل الصوت أو رفعه.</p><button class="btn secondary small" data-test="microphone">اختبار الميكروفون</button><div class="state" id="s-microphone">يتطلب إذن الميكروفون</div></article>
+</div>
+<div class="info">الفحص الشامل يشغّل اختبارات المتصفح الآمنة فقط؛ الشاشة والكيبورد والصوت والكاميرا تبقى تفاعلية، وفحص Windows يتطلب تشغيل الأمر محلياً. تنبيه: المتصفح لا يستطيع تشخيص صحة المعالج أو RAM أو القرص أو قياس حرارة الجهاز مباشرة. المعلومات المعروضة محدودة بما تسمح به واجهات المتصفح.</div>
+</section>
+<aside class="panel score">
+<div class="battery-report" id="batteryReportSection">
+ <div class="battery-report-head"><span class="battery-report-icon">▰</span><div><h3>فحص صحة البطارية المتقدم</h3><p class="sub">Battery Report من Windows — قبل مؤشر اكتمال الفحص</p></div></div>
+ <p class="sub">أنشئ تقريراً رسمياً من Windows ثم ارفعه هنا لتحليل السعة التصميمية والسعة عند الشحن الكامل ونسبة التآكل.</p>
+ <div class="battery-command">powercfg /batteryreport /output "%USERPROFILE%\Desktop\battery-report.html"</div>
+ <div class="battery-report-actions"><button class="btn secondary small" id="copyBatteryCommand">نسخ أمر تقرير البطارية</button><input id="batteryReportFile" type="file" accept=".html,.htm,text/html" aria-label="اختر تقرير البطارية"></div>
+ <div class="battery-status" id="batteryReportStatus" aria-live="polite">بانتظار استيراد تقرير battery-report.html</div>
+ <div class="battery-metrics" id="batteryReportMetrics" hidden></div>
+ <div class="battery-healthbar" id="batteryHealthBar" hidden><span id="batteryHealthFill"></span></div>
+ <p class="battery-note">طريقة الاستخدام: افتح PowerShell على اللابتوب، نفّذ الأمر أعلاه، ثم اختر ملف battery-report.html من سطح المكتب. تتم قراءة الملف داخل المتصفح ولا يتم رفعه إلى خادم. النتيجة تقديرية وتعتمد على البيانات التي يوفرها Windows.</p>
+</div>
+<h2>مؤشر اكتمال الفحص</h2><div class="score-ring" id="scoreRing"><div class="score-value"><span id="score">—</span><small>/100</small></div></div><div class="status" id="overall">بانتظار الفحص</div><p class="score-note" id="scoreNote">أكمل الاختبارات وقائمة الفحص اليدوي للحصول على تقييم إرشادي.</p><div class="progress"><span id="progress"></span></div><div class="summary-list"><div class="summary-row"><b>اختبارات تلقائية مكتملة</b><span id="doneCount">0 من 8</span></div><div class="summary-row"><b>اختبارات تفاعلية مكتملة</b><span id="interactiveCount">0 من 5</span></div><div class="summary-row"><b>ملاحظات مسجلة</b><span id="issueCount">0</span></div><div class="summary-row"><b>فحوصات يدوية</b><span id="manualCount">0 من 9</span></div></div><button class="btn primary" style="width:100%;margin-top:18px" id="reportBtn">إنشاء تقرير / PDF</button></aside>
+</div>
+<section class="section" id="method"><div class="section-title"><h2>الفحص التلقائي أم اليدوي؟</h2><p>استخدم النوعين للحصول على صورة أوضح عن الجهاز.</p></div><div class="how"><div class="card"><span class="test-icon">⚙</span><h3>الفحص التلقائي</h3><p>يقرأ معلومات محدودة يوفرها المتصفح، مثل مستوى البطارية عند دعم Battery API، وعدد الأنوية المنطقي، وتقدير ذاكرة الجهاز ومساحة تخزين الموقع.</p><ul><li>سريع ولا يحتاج غالباً إلى تدخل.</li><li>قد لا تتوفر بعض المعلومات حسب المتصفح ونظام التشغيل.</li><li>لا يعادل فحصاً تقنياً للقطع الداخلية.</li></ul></div><div class="card"><span class="test-icon" style="background:var(--blue2);color:var(--blue)">◉</span><h3>الفحص اليدوي والتفاعلي</h3><p>يعتمد على ملاحظة المستخدم وتجربته الفعلية لمكونات الجهاز.</p><ul><li>فحص الشاشة والكيبورد والصوت والكاميرا.</li><li>فحص المنافذ والحرارة والأزرار بشكل فعلي.</li><li>يتطلب تجربة الجهاز بنفسك وتسجيل النتيجة.</li></ul></div></div></section>
+<section class="section" id="manualSection"><div class="section-title"><h2>قائمة الفحص اليدوي</h2><p>ضع علامة بعد تجربة كل عنصر على الجهاز نفسه.</p></div><div class="panel"><div class="manual" id="manualChecks">
+<label class="checkline"><input type="checkbox" data-manual="ports"> جميع المنافذ (USB / HDMI / Audio / Type‑C) تعمل.</label>
+<label class="checkline"><input type="checkbox" data-manual="heat"> الحرارة والمراوح طبيعية أثناء الاستخدام.</label>
+<label class="checkline"><input type="checkbox" data-manual="body"> الهيكل والمفصلات والبراغي دون تلف واضح.</label>
+<label class="checkline"><input type="checkbox" data-manual="charger"> الشاحن ومدخل الطاقة يعملان بشكل سليم.</label>
+<label class="checkline"><input type="checkbox" data-manual="wifi"> الاتصال بشبكات Wi-Fi مستقر ويمكن الاتصال وفصل الاتصال.</label>
+<label class="checkline"><input type="checkbox" data-manual="bluetooth"> Bluetooth يكتشف الأجهزة ويتصل بها بصورة طبيعية.</label>
+<label class="checkline"><input type="checkbox" data-manual="touchpad"> لوحة اللمس وأزرارها والإيماءات الأساسية تعمل.</label>
+<label class="checkline"><input type="checkbox" data-manual="fanNoise"> لا توجد أصوات احتكاك أو طقطقة غير طبيعية من المراوح.</label>
+<label class="checkline"><input type="checkbox" data-manual="hinges"> مفصلات الشاشة ثابتة وتفتح وتغلق بسلاسة دون تشقق.</label>
+</div><div class="info">ضع علامة فقط إذا تأكدت بنفسك من سلامة العنصر. عدم وضع العلامة لا يعني بالضرورة وجود عطل، بل يعني أن الفحص لم يُؤكّد بعد.</div><div class="report-actions"><button class="btn primary" id="reportBtn2">طباعة تقرير الفحص / حفظ PDF</button><button class="btn plain" id="resetBtn">إعادة ضبط الفحص</button></div></div></section>
+
+</main>
+<footer><div class="wrap foot"><b class="brand">Rayan7<span>.Tech</span></b><span>افحص بوعي، واشترِ بثقة.</span><a target="_blank" rel="noopener" href="https://www.instagram.com/_rayan____7/">تابعنا على Instagram ↗</a><span>© 2026 Rayan7.Tech</span></div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">اختبار</h3><button class="x" id="closeModal" aria-label="إغلاق">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+
+(()=>{'use strict';
+const results={}, issues=[]; let windowsReport=null;
+const manualKeys=['ports','heat','body','charger','wifi','bluetooth','touchpad','fanNoise','hinges'];
+const autoKeys=['battery','cpu','ram','storage','cpuBench','ramTest','storageTest','gpuTest'];
+const interactiveKeys=['screen','keyboard','sound','camera','microphone'];
+const $=id=>document.getElementById(id);
+const setState=(name,msg,kind='')=>{const el=$('s-'+name);if(el){el.textContent=msg;el.className='state '+kind;}};
+function esc(s){return String(s??'غير متوفر').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function update(){
+ const autoDone=autoKeys.filter(k=>results[k]).length;
+ const interactiveDone=interactiveKeys.filter(k=>results[k]).length;
+ const manualDone=manualKeys.filter(k=>document.querySelector(`[data-manual="${k}"]`)?.checked).length;
+ const windowsDone=!!windowsReport;
+ const total=autoDone+interactiveDone+manualDone+(windowsDone?1:0);
+ $('doneCount').textContent=autoDone+' من 8';
+ $('interactiveCount').textContent=interactiveDone+' من 5';
+ $('manualCount').textContent=manualDone+' من 9';
+ $('issueCount').textContent=issues.length+(windowsReport?.findings?.length||0);
+ $('progress').style.width=Math.min(100,(total/23)*100)+'%';
+ // Completion measures completed steps, not hardware health.
+ const score=total===0?null:Math.round((autoDone/8*30)+(interactiveDone/5*25)+(manualDone/9*25)+(windowsDone?20:0));
+ $('score').textContent=score===null?'—':score;
+ $('scoreRing').style.background=`conic-gradient(var(--purple) ${score===null?0:score*3.6}deg,#eceaf5 0deg)`;
+ $('overall').textContent=score===null?'بانتظار الفحص':(windowsDone?'تم استيراد بيانات Windows — راجع التنبيهات':'الفحص غير مكتمل؛ بيانات Windows غير مستوردة');
+ $('scoreNote').textContent=score===null?'ابدأ الفحص. لن تُعتبر القطع غير المفحوصة سليمة.':'هذه النسبة تقيس اكتمال خطوات الفحص فقط، ولا تقيس صحة الجهاز أو جودة قطعه.';
+}
+const batteryReportCommand='powercfg /batteryreport /output "%USERPROFILE%\\Desktop\\battery-report.html"';
+let batteryReportData=null;
+$('copyBatteryCommand').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(batteryReportCommand);$('copyBatteryCommand').textContent='تم النسخ ✓';}catch(e){$('batteryReportStatus').textContent='تعذر النسخ التلقائي؛ حدّد الأمر وانسخه يدوياً.';}});
+function capacityNumber(value){const m=String(value||'').replace(/,/g,'').match(/\d+(?:\.\d+)?/);return m?Number(m[0]):null;}
+function readBatteryReport(html){
+ const doc=new DOMParser().parseFromString(html,'text/html');
+ const rows=[...doc.querySelectorAll('tr')].map(row=>[...row.querySelectorAll('th,td')].map(cell=>cell.textContent.replace(/\s+/g,' ').trim()).filter(Boolean)).filter(row=>row.length>=2);
+ const find=(labels)=>{for(const row of rows){const key=row[0].toLowerCase();if(labels.some(label=>key.includes(label)))return row.slice(1).join(' ');}return null;};
+ const designText=find(['design capacity','السعة التصميمية']);
+ const fullText=find(['full charge capacity','full charged capacity','السعة عند الشحن الكامل']);
+ const cycleText=find(['cycle count','عدد دورات']);
+ const design=capacityNumber(designText),full=capacityNumber(fullText),cycles=capacityNumber(cycleText);
+ if(!(design>0&&full>0))throw new Error('لم أتمكن من العثور على Design Capacity و Full Charge Capacity. تأكد من اختيار تقرير Windows الأصلي باللغة الظاهرة في الملف.');
+ const health=full/design*100,wear=100-health;
+ return {design,full,cycles,health,wear,generatedAt:find(['report time','وقت التقرير'])||'غير محدد'};
+}
+$('batteryReportFile').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ $('batteryReportStatus').textContent='جارٍ قراءة تقرير البطارية محلياً…';$('batteryReportStatus').className='battery-status';
+ try{
+  const html=await file.text();if(!/<html|<table/i.test(html))throw new Error('الملف المحدد لا يبدو تقرير HTML صالحاً.');
+  const data=readBatteryReport(html);batteryReportData=data;
+  const health=Math.min(100,Math.max(0,data.health));
+  const items=[['السعة التصميمية',`${Math.round(data.design).toLocaleString('en-US')} mWh`],['السعة عند الشحن الكامل',`${Math.round(data.full).toLocaleString('en-US')} mWh`],['صحة البطارية التقديرية',`${data.health.toFixed(1)}%`],['نسبة التآكل التقديرية',`${data.wear.toFixed(1)}%`],['دورات الشحن',data.cycles===null?'غير متاحة':String(data.cycles)],['تاريخ التقرير',data.generatedAt]];
+  $('batteryReportMetrics').innerHTML=items.map(([label,value])=>`<div class="battery-metric"><b>${esc(label)}</b><strong>${esc(value)}</strong></div>`).join('');
+  $('batteryReportMetrics').hidden=false;$('batteryHealthBar').hidden=false;$('batteryHealthFill').style.width=health+'%';
+  $('batteryHealthFill').style.background=data.health<60?'linear-gradient(90deg,#d45c6c,#e69a75)':data.health<80?'linear-gradient(90deg,#c18b36,#e4bd68)':'linear-gradient(90deg,#28a47c,#7ac7a5)';
+  const msg=data.health<60?'تحذير: تآكل مرتفع؛ اختبر مدة التشغيل وفكّر في تكلفة الاستبدال.':data.health<80?'ملاحظة: يوجد تآكل ملحوظ؛ اختبر البطارية عملياً.':'تم تحليل التقرير؛ السعة الحالية جيدة نسبياً مقارنة بالسعة التصميمية.';
+  $('batteryReportStatus').textContent=msg;$('batteryReportStatus').className='battery-status '+(data.health<80?'warn':'ok');
+  update();
+ }catch(err){batteryReportData=null;$('batteryReportStatus').textContent='تعذر تحليل التقرير: '+err.message;$('batteryReportStatus').className='battery-status warn';$('batteryReportMetrics').hidden=true;$('batteryHealthBar').hidden=true;}
+});
+
+function record(name,detail,ok=true){results[name]={detail,ok};setState(name,detail,ok?'ok':'warn');if(!ok&&!issues.includes(detail))issues.push(detail);update();}
+function modal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.add('show');}
+function closeModal(){if(window._camStream){window._camStream.getTracks().forEach(t=>t.stop());window._camStream=null;}if(window._micStream){window._micStream.getTracks().forEach(t=>t.stop());window._micStream=null;}if(window._micCtx){window._micCtx.close();window._micCtx=null;}if(window._micFrame){cancelAnimationFrame(window._micFrame);window._micFrame=null;}$('modal').classList.remove('show');}
+$('closeModal').addEventListener('click',closeModal);
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();});
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.test').forEach(t=>t.hidden=b.dataset.filter!=='all'&&t.dataset.type!==b.dataset.filter);}));
+document.querySelectorAll('[data-test]').forEach(b=>b.addEventListener('click',()=>runTest(b.dataset.test)));
+
+async function runTest(type){try{
+ if(type==='battery'){
+  if(!navigator.getBattery){record(type,'المتصفح لا يدعم Battery API؛ استخدم تقرير Windows.',false);return;}
+  const b=await navigator.getBattery();record(type,`${Math.round(b.level*100)}% — ${b.charging?'قيد الشحن':'لا يشحن'}`);return;
+ }
+ if(type==='cpu'){const n=navigator.hardwareConcurrency;record(type,n?`${n} أنوية منطقية؛ لا يقيس سلامة أو سرعة المعالج.`:'عدد الأنوية غير متاح.',!!n);return;}
+ if(type==='ram'){const m=navigator.deviceMemory;record(type,m?`تقدير ذاكرة الجهاز ${m} GB؛ ليس قياساً دقيقاً.`:'سعة RAM غير متاحة من المتصفح.',!!m);return;}
+ if(type==='storage'){if(navigator.storage?.estimate){const e=await navigator.storage.estimate();record(type,`حصة تخزين الموقع ${e.quota?Math.round(e.quota/1073741824)+' GB':'غير متاحة'}؛ ليست سعة القرص.` ,!!e.quota);}else record(type,'واجهة تقدير التخزين غير مدعومة.',false);return;}
+ if(type==='cpuBench'){
+  record(type,'جارٍ اختبار حسابي محدود لمدة 1.5 ثانية…',false);
+  const started=performance.now(); let operations=0, checksum=0;
+  const workerCode=`self.onmessage=()=>{const end=Date.now()+1400;let n=0,x=0.123456789;while(Date.now()<end){for(let i=0;i<20000;i++){x=(x*1.0000001+0.0000003)%1.0;n++;}}self.postMessage({operations:n,checksum:x});};`;
+  try{const blob=new Blob([workerCode],{type:'text/javascript'}),url=URL.createObjectURL(blob),w=new Worker(url);const data=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{w.terminate();reject(Error('انتهت مهلة الاختبار'));},3500);w.onmessage=e=>{clearTimeout(timer);resolve(e.data);};w.onerror=()=>{clearTimeout(timer);reject(Error('تعذر تشغيل Web Worker'));};w.postMessage(1);});w.terminate();URL.revokeObjectURL(url);operations=data.operations;checksum=data.checksum;}catch(e){record(type,'تعذر تنفيذ اختبار CPU: '+e.message,false);return;}
+  const elapsed=((performance.now()-started)/1000).toFixed(2);record(type,`اكتملت ${operations.toLocaleString('en-US')} عملية حسابية خلال ${elapsed} ثانية. نتيجة أداء متصفح تقريبية وليست شهادة سلامة CPU.`);return;
+ }
+ if(type==='ramTest'){
+  try{const bytes=32*1024*1024, a=new Uint32Array(bytes/4), start=performance.now();for(let i=0;i<a.length;i++)a[i]=(Math.imul(i,2654435761)^0xA5A5A5A5)>>>0;let errors=0;for(let i=0;i<a.length;i++){const expected=(Math.imul(i,2654435761)^0xA5A5A5A5)>>>0;if(a[i]!==expected)errors++;}const ms=(performance.now()-start).toFixed(1);record(type,`اختُبرت ${bytes/1048576}MB كتابةً وقراءةً خلال ${ms}ms؛ أخطاء المقارنة: ${errors}. لا يفحص كل شرائح RAM.` ,errors===0);}
+  catch(e){record(type,'تعذر تخصيص ذاكرة الاختبار: '+e.message,false);}return;
+ }
+ if(type==='storageTest'){
+  const dbName='rayan7_diag_'+Date.now(),size=8*1024*1024, payload=new Uint8Array(size);for(let i=0;i<size;i++)payload[i]=(i*31+17)&255;
+  const openReq=indexedDB.open(dbName,1);openReq.onupgradeneeded=()=>openReq.result.createObjectStore('t');
+  const db=await new Promise((resolve,reject)=>{openReq.onsuccess=()=>resolve(openReq.result);openReq.onerror=()=>reject(openReq.error||Error('تعذر فتح التخزين'));});
+  try{const t0=performance.now();await new Promise((resolve,reject)=>{const tx=db.transaction('t','readwrite');tx.objectStore('t').put(payload,'sample');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});const writeMs=performance.now()-t0;const t1=performance.now();const read=await new Promise((resolve,reject)=>{const tx=db.transaction('t','readonly'),q=tx.objectStore('t').get('sample');q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});let errors=0;if(!read||read.length!==payload.length)errors++;else for(let i=0;i<payload.length;i+=4096)if(read[i]!==payload[i])errors++;const readMs=performance.now()-t1;record(type,`بيانات مؤقتة ${size/1048576}MB: كتابة ${(size/1048576/(writeMs/1000)).toFixed(1)}MB/s، قراءة ${(size/1048576/(readMs/1000)).toFixed(1)}MB/s، أخطاء عينات: ${errors}. هذه سرعة تخزين المتصفح وقد تتأثر بالذاكرة المؤقتة.` ,errors===0);}
+  finally{db.close();indexedDB.deleteDatabase(dbName);}return;
+ }
+ if(type==='gpuTest'){
+  const canvas=document.createElement('canvas');canvas.width=640;canvas.height=360;const gl=canvas.getContext('webgl',{antialias:false})||canvas.getContext('experimental-webgl');if(!gl){record(type,'WebGL غير متاح أو معطّل في المتصفح.',false);return;}const start=performance.now();let frames=0;for(let i=0;i<180;i++){gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor((i%17)/17,(i%29)/29,(i%43)/43,1);gl.clear(gl.COLOR_BUFFER_BIT);frames++;}gl.finish();const ms=performance.now()-start,renderer=gl.getParameter(gl.RENDERER)||'غير معروف';const err=gl.getError();const lose=gl.getExtension('WEBGL_lose_context');if(lose)lose.loseContext();record(type,`تم تنفيذ ${frames} عملية مسح WebGL خلال ${ms.toFixed(1)}ms؛ renderer: ${renderer}; WebGL error: ${err}. هذا اختبار توافق/رسم بسيط وليس اختبار ضغط GPU.` ,err===gl.NO_ERROR);return;
+ }
+ if(type==='screen'){
+  const patterns=[
+   {name:'أبيض',bg:'#ffffff',fg:'#111111',desc:'كشف البقع الداكنة والبكسلات العالقة'},
+   {name:'أسود',bg:'#000000',fg:'#ffffff',desc:'كشف تسريب الإضاءة والبكسلات المضيئة'},
+   {name:'أحمر',bg:'#ff0000',fg:'#ffffff',desc:'فحص البكسلات الحمراء'},
+   {name:'أخضر',bg:'#00ff00',fg:'#111111',desc:'فحص البكسلات الخضراء'},
+   {name:'أزرق',bg:'#0000ff',fg:'#ffffff',desc:'فحص البكسلات الزرقاء'},
+   {name:'رمادي 50%',bg:'#808080',fg:'#ffffff',desc:'كشف تفاوت الإضاءة والبقع'},
+   {name:'رمادي فاتح',bg:'#d9d9d9',fg:'#111111',desc:'فحص تجانس اللوحة'},
+   {name:'تدرج رمادي',kind:'gradient',fg:'#ffffff',desc:'ملاحظة خطوط التدرج أو تغيرات اللون'},
+   {name:'تدرج RGB',kind:'rgb',fg:'#ffffff',desc:'فحص تدرج الألوان'},
+   {name:'شبكة',kind:'checker',fg:'#ffffff',desc:'فحص وضوح التفاصيل والتموجات'}
+  ];
+  modal('فحص الشاشة الكامل',`<p class="sub">فعّل وضع ملء الشاشة لفحص كامل مساحة العرض. انتقل بين الأنماط ولاحظ البكسلات الميتة، البقع، تفاوت الإضاءة وتسريبها. اضغط Esc للخروج من وضع ملء الشاشة.</p><div class="screen-stage" id="screenStage"><div class="screen-pattern" id="screenPattern" aria-live="polite"></div><div class="screen-toolbar" id="screenToolbar"><button id="screenPrev">◀ السابق</button><button id="screenNext">التالي ▶</button><button id="screenFull">⛶ ملء الشاشة</button><button id="screenHide">إخفاء الأدوات</button><button id="screenGood">✓ لا توجد مشكلة</button><button id="screenBad" class="screen-exit">! توجد مشكلة</button><button id="screenClose">إغلاق ✕</button></div><div class="screen-hint" id="screenHint">استخدم ← → للتنقل · Esc للخروج</div></div><div class="sub" id="screenDesc" style="margin-top:8px;text-align:center"></div>`);
+  let index=0;const stage=$('screenStage'),sample=$('screenPattern');
+  function paint(){const p=patterns[index];sample.style.background=p.bg|| (p.kind==='gradient'?'linear-gradient(90deg,#000,#fff)':p.kind==='rgb'?'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)':'repeating-conic-gradient(#777 0% 25%,#222 0% 50%) 50% / 48px 48px');sample.style.color=p.fg;sample.textContent='';$('screenDesc').textContent=`${index+1} / ${patterns.length} — ${p.name}: ${p.desc}`;}
+  function move(d){index=(index+d+patterns.length)%patterns.length;paint();}
+  $('screenPrev').onclick=()=>move(-1);$('screenNext').onclick=()=>move(1);
+  $('screenFull').onclick=async()=>{try{if(!document.fullscreenElement){await stage.requestFullscreen();}else{await document.exitFullscreen();}}catch(e){$('screenDesc').textContent='تعذر تفعيل ملء الشاشة. اسمح بوضع ملء الشاشة من المتصفح ثم أعد المحاولة.';}};
+  $('screenHide').onclick=()=>{stage.classList.toggle('controls-hidden');$('screenHide').textContent=stage.classList.contains('controls-hidden')?'إظهار الأدوات':'إخفاء الأدوات';};
+  $('screenClose').onclick=closeModal;
+  $('screenGood').onclick=()=>{record('screen',`أكمل المستخدم فحص الشاشة على ${patterns.length} أنماط ملء شاشة ولم يلاحظ مشكلة. الفحص بصري ولا يكشف كل العيوب.`);closeModal();};
+  $('screenBad').onclick=()=>{record('screen','أبلغ المستخدم عن عيب مرئي محتمل في الشاشة أثناء فحص ملء الشاشة.',false);closeModal();};
+  const keyHandler=e=>{if(!$('modal').classList.contains('show'))return;if(e.key==='ArrowRight'){e.preventDefault();move(1);}else if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}};
+  document.addEventListener('keydown',keyHandler);const oldClose=closeModal;closeModal=function(){document.removeEventListener('keydown',keyHandler);if(document.fullscreenElement===stage){document.exitFullscreen().catch(()=>{});}oldClose();};
+  paint();return;
+ }
+ if(type==='keyboard'){
+  modal('اختبار لوحة المفاتيح','<p class="sub">انقر داخل المربع ثم اضغط المفاتيح واحداً واحداً. لا تكتب كلمات مرور أو بيانات شخصية.</p><div class="keybox" id="keybox" tabindex="0">اضغط هنا ثم جرّب المفاتيح</div><div id="keyHits" style="min-height:32px"></div><div class="report-actions"><button class="btn primary" id="keyGood">المفاتيح المجربة تعمل</button><button class="btn danger" id="keyBad">يوجد مفتاح معطّل</button></div>');
+  const hits=new Set(),box=$('keybox');box.focus();box.onkeydown=e=>{e.preventDefault();hits.add(e.code);$('keyHits').innerHTML=[...hits].map(k=>`<span class="key hit">${esc(k)}</span>`).join('');};
+  $('keyGood').onclick=()=>{record('keyboard',`تم التقاط ${hits.size} مفاتيح؛ يؤكد المستخدم عمل المفاتيح التي جرّبها.`,hits.size>0);closeModal();};
+  $('keyBad').onclick=()=>{record('keyboard','أبلغ المستخدم عن مفتاح لا يعمل.',false);closeModal();};return;
+ }
+ if(type==='sound'){
+  modal('اختبار الصوت','<p>شغّل النغمة وتأكد من سماعها من السماعات الداخلية، ثم جرّب مستوى صوت مختلفاً.</p><button class="btn primary" id="playTone">تشغيل نغمة</button><div class="report-actions"><button class="btn primary" id="soundGood">الصوت واضح</button><button class="btn danger" id="soundBad">هناك مشكلة</button></div>');
+  $('playTone').onclick=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C){alert('المتصفح لا يدعم اختبار الصوت.');return;}const ctx=new C(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=650;g.gain.value=.12;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.6);o.onended=()=>ctx.close();};
+  $('soundGood').onclick=()=>{record('sound','أكد المستخدم سماع النغمة بوضوح.');closeModal();};
+  $('soundBad').onclick=()=>{record('sound','أبلغ المستخدم عن مشكلة صوت محتملة.',false);closeModal();};return;
+ }
+ if(type==='microphone'){
+  modal('اختبار الميكروفون','<p class="sub">اسمح بالوصول إلى الميكروفون. سيُعرض مستوى الصوت محلياً دون تسجيله أو رفعه.</p><button class="btn primary" id="startMic">تشغيل الميكروفون</button><div style="height:14px;background:#e8e8ef;border-radius:20px;overflow:hidden;margin:16px 0"><div id="micLevel" style="height:100%;width:0;background:#269b72;transition:width .08s"></div></div><p id="micMsg">لم يبدأ الاختبار.</p><div class="report-actions"><button class="btn primary" id="micGood">المستوى يستجيب بوضوح</button><button class="btn danger" id="micBad">توجد مشكلة</button></div>');
+  let micCtx=null,micStream=null,micFrame=null;
+  $('startMic').onclick=async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw Error('يلزم HTTPS ومتصفح يدعم الميكروفون.');micStream=await navigator.mediaDevices.getUserMedia({audio:true});window._micStream=micStream;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('AudioContext غير مدعوم.');micCtx=new AC();window._micCtx=micCtx;const source=micCtx.createMediaStreamSource(micStream),analyser=micCtx.createAnalyser();analyser.fftSize=256;source.connect(analyser);const data=new Uint8Array(analyser.frequencyBinCount);const draw=()=>{analyser.getByteTimeDomainData(data);let sum=0;for(const v of data){const d=(v-128)/128;sum+=d*d;}const level=Math.min(100,Math.round(Math.sqrt(sum/data.length)*220));$('micLevel').style.width=level+'%';micFrame=requestAnimationFrame(draw);window._micFrame=micFrame;};draw();$('micMsg').textContent='تحدث الآن ولاحظ استجابة مؤشر مستوى الصوت.';}catch(e){$('micMsg').textContent='تعذر التشغيل: '+e.message;}};
+  const stopMic=()=>{if(micFrame)cancelAnimationFrame(micFrame);if(micStream)micStream.getTracks().forEach(t=>t.stop());if(micCtx)micCtx.close();window._micStream=null;window._micCtx=null;window._micFrame=null;};
+  $('micGood').onclick=()=>{stopMic();record('microphone','أكد المستخدم استجابة مستوى الميكروفون.');closeModal();};
+  $('micBad').onclick=()=>{stopMic();record('microphone','أبلغ المستخدم عن مشكلة محتملة في الميكروفون.',false);closeModal();};return;
+ }
+ if(type==='camera'){
+  modal('اختبار الكاميرا','<p class="sub">اسمح بالوصول للكاميرا عند الطلب. لا يتم تسجيل الفيديو أو رفعه.</p><button class="btn primary" id="startCam">تشغيل الكاميرا</button><video id="camVideo" autoplay playsinline muted></video><p id="cameraMsg"></p><div class="report-actions"><button class="btn primary" id="camGood">الصورة واضحة</button><button class="btn danger" id="camBad">توجد مشكلة</button></div>');
+  $('startCam').onclick=async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw Error('يلزم HTTPS ومتصفح يدعم الكاميرا.');window._camStream=await navigator.mediaDevices.getUserMedia({video:true});$('camVideo').srcObject=window._camStream;$('cameraMsg').textContent='الكاميرا تعمل؛ تحقق من الصورة والإضاءة.';}catch(e){$('cameraMsg').textContent='تعذر التشغيل: '+e.message;}};
+  $('camGood').onclick=()=>{record('camera','أكد المستخدم وضوح صورة الكاميرا.');closeModal();};
+  $('camBad').onclick=()=>{record('camera','أبلغ المستخدم عن مشكلة كاميرا.',false);closeModal();};return;
+ }
+}catch(e){record(type,'تعذر إكمال الاختبار: '+e.message,false);}}
+
+// Safe automatic sweep: deliberately excludes camera, microphone, keyboard and visual inspection.
+const safeScanTypes=['battery','cpu','ram','storage','cpuBench','ramTest','storageTest','gpuTest'];
+$('runSafeScan').addEventListener('click',async()=>{
+ const btn=$('runSafeScan');btn.disabled=true;btn.textContent='جارٍ تنفيذ الفحص…';
+ const status=$('scanProgress');
+ try{
+  for(let i=0;i<safeScanTypes.length;i++){
+   const type=safeScanTypes[i];status.textContent=`الاختبار ${i+1} من ${safeScanTypes.length}: ${type}`;
+   await runTest(type);
+  }
+  status.textContent='اكتملت الاختبارات التلقائية المتاحة. أكمل الفحوصات التفاعلية وفحص Windows للحصول على تقرير أوسع.';
+ } finally {btn.disabled=false;btn.textContent='⚡ إعادة تشغيل الفحص التلقائي';}
+});
+
+const psScript = String.raw`$ErrorActionPreference = 'SilentlyContinue'
+function Get-Prop($obj,$name) { if ($null -ne $obj) { $p=$obj.PSObject.Properties[$name]; if ($null -ne $p) { return $p.Value } }; return $null }
+function Get-First($items,$name) { if ($items) { return (Get-Prop ($items | Select-Object -First 1) $name) }; return $null }
+$cs=Get-CimInstance Win32_ComputerSystem
+$cpu=Get-CimInstance Win32_Processor
+$os=Get-CimInstance Win32_OperatingSystem
+$bios=Get-CimInstance Win32_BIOS
+$mem=Get-CimInstance Win32_PhysicalMemory
+$disks=Get-CimInstance Win32_DiskDrive
+$logical=Get-CimInstance Win32_LogicalDisk -Filter "DriveType=3"
+$gpu=Get-CimInstance Win32_VideoController
+$batt=Get-CimInstance Win32_Battery
+$bad=Get-CimInstance Win32_PnPEntity | Where-Object { $_.ConfigManagerErrorCode -and $_.ConfigManagerErrorCode -ne 0 }
+$physical=@()
+if (Get-Command Get-PhysicalDisk -ErrorAction SilentlyContinue) {
+  foreach($d in (Get-PhysicalDisk)) {
+    $physical += [pscustomobject]@{ FriendlyName=$d.FriendlyName; MediaType=[string]$d.MediaType; HealthStatus=[string]$d.HealthStatus; OperationalStatus=(@($d.OperationalStatus) -join ', '); SizeBytes=[uint64]$d.Size; BusType=[string]$d.BusType; FirmwareVersion=$d.FirmwareVersion }
+  }
+}
+$smartPredict=@()
+try {
+  $smartPredict=@(Get-CimInstance -Namespace root/wmi -ClassName MSStorageDriver_FailurePredictStatus -ErrorAction Stop | ForEach-Object {
+    [ordered]@{ InstanceName=$_.InstanceName; PredictFailure=[bool]$_.PredictFailure; Reason=[uint32]$_.Reason }
+  })
+} catch {}
+$reliability=@()
+if (Get-Command Get-StorageReliabilityCounter -ErrorAction SilentlyContinue) {
+  foreach($d in (Get-PhysicalDisk)) {
+    $r=Get-StorageReliabilityCounter -PhysicalDisk $d
+    if($r){$reliability += [pscustomobject]@{ FriendlyName=$d.FriendlyName; TemperatureCelsius=$r.Temperature; Wear=$r.Wear; ReadErrorsTotal=$r.ReadErrorsTotal; WriteErrorsTotal=$r.WriteErrorsTotal; PowerOnHours=$r.PowerOnHours }}
+  }
+}
+# Battery capacity data: correlate WMI records by InstanceName where available.
+$static=@(Get-CimInstance -Namespace root/wmi -ClassName BatteryStaticData -ErrorAction SilentlyContinue)
+$full=@(Get-CimInstance -Namespace root/wmi -ClassName BatteryFullChargedCapacity -ErrorAction SilentlyContinue)
+$cycle=@(Get-CimInstance -Namespace root/wmi -ClassName BatteryCycleCount -ErrorAction SilentlyContinue)
+$batteryHealth=@()
+foreach($st in $static) {
+  $key=[string]$st.InstanceName
+  $fc=$full | Where-Object { $_.InstanceName -eq $key } | Select-Object -First 1
+  if(-not $fc -and $full.Count -eq 1) { $fc=$full[0] }
+  $cc=$cycle | Where-Object { $_.InstanceName -eq $key } | Select-Object -First 1
+  if(-not $cc -and $cycle.Count -eq 1) { $cc=$cycle[0] }
+  $design=[double]$st.DesignedCapacity
+  $current=if($fc){[double]$fc.FullChargedCapacity}else{0}
+  $health=$null; $wear=$null
+  if($design -gt 0 -and $current -gt 0) {
+    $health=[math]::Round(($current/$design)*100,2)
+    $wear=[math]::Round(100-$health,2)
+  }
+  $batteryHealth += [ordered]@{
+    InstanceName=$key; DeviceName=$st.DeviceName; Manufacturer=$st.ManufactureName; Chemistry=$st.Chemistry
+    DesignedCapacity_mWh=$design; FullChargedCapacity_mWh=$current
+    HealthPercent=$health; WearPercent=$wear
+    CycleCount=$(if($cc){$cc.CycleCount}else{$null})
+    DataAvailable=([bool]($design -gt 0 -and $current -gt 0))
+  }
+}
+$thermal=Get-CimInstance -Namespace root/wmi -ClassName MSAcpi_ThermalZoneTemperature -ErrorAction SilentlyContinue
+$drivers=@()
+try { $drivers=@(Get-CimInstance Win32_PnPSignedDriver -ErrorAction Stop | Where-Object {$_.DeviceName} | Select-Object -First 160 | ForEach-Object {[ordered]@{DeviceName=$_.DeviceName; DriverVersion=$_.DriverVersion; DriverDate=$_.DriverDate; Manufacturer=$_.DriverProviderName; IsSigned=$_.IsSigned; InfName=$_.InfName}}) } catch {}
+$systemEvents=@()
+try { $since=(Get-Date).AddDays(-7); $systemEvents=@(Get-WinEvent -FilterHashtable @{LogName='System'; Level=1,2; StartTime=$since} -MaxEvents 40 -ErrorAction Stop | ForEach-Object {[ordered]@{TimeCreated=$_.TimeCreated.ToString('o'); Id=$_.Id; LevelDisplayName=$_.LevelDisplayName; ProviderName=$_.ProviderName; Message=([string]$_.Message -replace '[\r\n]+',' ').Substring(0,[Math]::Min(450,([string]$_.Message).Length))}}) } catch {}
+$network=@()
+try { $network=@(Get-CimInstance Win32_NetworkAdapter -ErrorAction Stop | Where-Object {$_.PhysicalAdapter -and $_.NetEnabled} | ForEach-Object {[ordered]@{Name=$_.Name; Manufacturer=$_.Manufacturer; MACAddress=$_.MACAddress; Speed=$_.Speed; NetConnectionStatus=$_.NetConnectionStatus}}) } catch {}
+$deviceClasses=@()
+try {
+  $deviceClasses=@(Get-CimInstance Win32_PnPEntity -ErrorAction Stop | Where-Object {$_.PNPClass -in @('Bluetooth','Camera','Image','Media','Monitor','Net','System','HIDClass') -or $_.Name -match 'Touchpad|Touch Pad|Bluetooth|Wireless|Wi-Fi|Audio|Camera|Webcam|Display'} | Select-Object -First 120 | ForEach-Object {[ordered]@{Name=$_.Name; PNPClass=$_.PNPClass; Status=$_.Status; ErrorCode=$_.ConfigManagerErrorCode; Manufacturer=$_.Manufacturer}})
+} catch {}
+$report=[ordered]@{
+  schema='Rayan7.Tech.WindowsScan.v1'
+  generatedAt=(Get-Date).ToString('o')
+  computer=[ordered]@{ Manufacturer=$cs.Manufacturer; Model=$cs.Model; SystemType=$cs.SystemType; TotalPhysicalMemoryBytes=[uint64]$cs.TotalPhysicalMemory; Name=$env:COMPUTERNAME }
+  os=[ordered]@{ Caption=$os.Caption; Version=$os.Version; BuildNumber=$os.BuildNumber; Architecture=$os.OSArchitecture; LastBootUpTime=$os.LastBootUpTime }
+  cpu=@($cpu | ForEach-Object { [ordered]@{ Name=$_.Name.Trim(); Manufacturer=$_.Manufacturer; Cores=$_.NumberOfCores; LogicalProcessors=$_.NumberOfLogicalProcessors; MaxClockMHz=$_.MaxClockSpeed; CurrentClockMHz=$_.CurrentClockSpeed; LoadPercent=$_.LoadPercentage } })
+  memory=@($mem | ForEach-Object { [ordered]@{ Manufacturer=$_.Manufacturer; PartNumber=$_.PartNumber.Trim(); CapacityBytes=[uint64]$_.Capacity; SpeedMHz=$_.Speed; ConfiguredClockSpeed=$_.ConfiguredClockSpeed; DeviceLocator=$_.DeviceLocator; FormFactor=$_.FormFactor } })
+  disks=@($disks | ForEach-Object { [ordered]@{ Model=$_.Model.Trim(); InterfaceType=$_.InterfaceType; MediaType=$_.MediaType; SizeBytes=[uint64]$_.Size; FirmwareRevision=$_.FirmwareRevision; Status=$_.Status; PredictFailure=$_.PredictFailure; StatusInfo=$_.StatusInfo } })
+  physicalDisks=$physical
+  reliabilityCounters=$reliability
+  smartPrediction=$smartPredict
+  volumes=@($logical | ForEach-Object { [ordered]@{ DeviceID=$_.DeviceID; FileSystem=$_.FileSystem; SizeBytes=[uint64]$_.Size; FreeBytes=[uint64]$_.FreeSpace; VolumeName=$_.VolumeName } })
+  battery=[ordered]@{
+    devices=@($batt | ForEach-Object { [ordered]@{ Name=$_.Name; Status=$_.Status; EstimatedChargeRemaining=$_.EstimatedChargeRemaining; BatteryStatus=$_.BatteryStatus; DesignVoltage=$_.DesignVoltage } })
+    static=@($static | ForEach-Object { [ordered]@{ DesignedCapacity=$_.DesignedCapacity; ManufactureName=$_.ManufactureName; DeviceName=$_.DeviceName; Chemistry=$_.Chemistry } })
+    fullCharge=@($full | ForEach-Object { [ordered]@{ FullChargedCapacity=$_.FullChargedCapacity } })
+    cycleCount=@($cycle | ForEach-Object { [ordered]@{ InstanceName=$_.InstanceName; CycleCount=$_.CycleCount } })
+    healthAnalysis=@($batteryHealth)
+  }
+  gpu=@($gpu | ForEach-Object { [ordered]@{ Name=$_.Name; DriverVersion=$_.DriverVersion; DriverDate=$_.DriverDate; AdapterRAMBytes=$_.AdapterRAM; VideoMode=$_.VideoModeDescription; Status=$_.Status } })
+  bios=[ordered]@{ Manufacturer=$bios.Manufacturer; SMBIOSBIOSVersion=$bios.SMBIOSBIOSVersion; ReleaseDate=$bios.ReleaseDate }
+  problemDevices=@($bad | Select-Object -First 80 | ForEach-Object { [ordered]@{ Name=$_.Name; ErrorCode=$_.ConfigManagerErrorCode } })
+  thermalZones=@($thermal | ForEach-Object { [ordered]@{ InstanceName=$_.InstanceName; CurrentTemperatureTenthsKelvin=$_.CurrentTemperature } })
+  networkAdapters=$network
+  diagnosticDevices=$deviceClasses
+  drivers=$drivers
+  recentSystemErrors=$systemEvents
+  notes=@('قراءة للبيانات المتاحة من Windows فقط. بعض القيم قد تكون فارغة حسب الجهاز والتعريفات.','حرارة ACPI إن وجدت ليست بالضرورة حرارة CPU/GPU؛ لا تعتمد عليها كقياس دقيق.','لا يتضمن هذا التقرير اختبار ضغط أو فحص قطاعات أو اختبار RAM destructive.','قائمة التعريفات وسجل الأحداث مؤشرات مساعدة وليست حكماً منفرداً على سلامة القطعة.')
+}
+$report | ConvertTo-Json -Depth 8 -Compress`;
+
+$('psCommand').value=psScript;
+$('copyCMD').addEventListener('click',async()=>{const cmd='powershell.exe -NoProfile -ExecutionPolicy Bypass';try{await navigator.clipboard.writeText(cmd);$('copyCMD').textContent='تم النسخ ✓';}catch(e){$('copyCMD').textContent=cmd;}});
+$('copyPS').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(psScript);$('copyPS').textContent='تم النسخ ✓';}catch(e){$('psCommand').focus();$('psCommand').select();document.execCommand('copy');$('copyPS').textContent='تم النسخ ✓';}});
+function bytes(v){const n=Number(v);if(!Number.isFinite(n)||n<=0)return 'غير متوفر';const u=['B','KB','MB','GB','TB'];let x=n,i=0;while(x>=1024&&i<u.length-1){x/=1024;i++;}return x.toFixed(i?1:0)+' '+u[i];}
+function renderWindows(r){
+ const cards=[], findings=[];
+ const c=r.computer||{},o=r.os||{},cpus=r.cpu||[],cpu=cpus[0]||{},ram=r.memory||[],gpu=r.gpu||[],bat=r.battery||{};
+ const disks=r.disks||[], physical=r.physicalDisks||[], volumes=r.volumes||[], reliability=r.reliabilityCounters||[];
+ const totalRam=ram.reduce((a,x)=>a+(Number(x.CapacityBytes)||0),0);
+ const batteryHealth=bat.healthAnalysis||[];
+ batteryHealth.forEach((b,i)=>{
+   const design=Number(b.DesignedCapacity_mWh)||0, full=Number(b.FullChargedCapacity_mWh)||0;
+   const health=Number.isFinite(Number(b.HealthPercent))&&b.HealthPercent!==null?Number(b.HealthPercent):(design>0&&full>0?full/design*100:null);
+   const wear=health===null?null:100-health;
+   const label=b.DeviceName||b.Manufacturer||`البطارية ${i+1}`;
+   cards.push([`البطارية — ${label}`,health===null?'تعذر تحديد صحة البطارية: بيانات السعة غير مكتملة':`${health.toFixed(1)}% صحة — ${wear.toFixed(1)}% تآكل`]);
+   cards.push([`السعة التصميمية — ${i+1}`,design>0?`${Math.round(design).toLocaleString('en-US')} mWh`:'غير متوفرة']);
+   cards.push([`السعة عند الشحن الكامل — ${i+1}`,full>0?`${Math.round(full).toLocaleString('en-US')} mWh`:'غير متوفرة']);
+   if(b.CycleCount!==null&&b.CycleCount!==undefined&&b.CycleCount!=='')cards.push([`دورات الشحن — ${i+1}`,String(b.CycleCount)]);
+   if(health===null)add('info',`تعذر حساب صحة ${label}: لم تتوفر السعة التصميمية والسعة عند الشحن الكامل معاً.`);
+   else if(health<60)add('warn',`${label}: صحة البطارية منخفضة (${health.toFixed(1)}%). يُنصح باختبارها عملياً والتحقق من زمن التشغيل.`);
+   else if(health<80)add('info',`${label}: صحة البطارية ${health.toFixed(1)}%، والتآكل التقديري ${wear.toFixed(1)}%.`);
+   else add('good',`${label}: صحة البطارية المقدرة ${health.toFixed(1)}% والتآكل ${wear.toFixed(1)}%.`);
+ });
+ if(!batteryHealth.length && (bat.static||[]).length)add('info','توجد بيانات بطارية خام، لكن تعذر ربط السعة التصميمية بالسعة عند الشحن الكامل لحساب الصحة.');
+ const add=(level,text)=>findings.push({level,text});
+ cards.push(['الجهاز',`${c.Manufacturer||''} ${c.Model||'غير معروف'}`.trim()]);
+ cards.push(['المعالج',cpu.Name||'غير متوفر']);
+ cards.push(['أنوية / خيوط',`${cpu.Cores??'—'} / ${cpu.LogicalProcessors??'—'}`]);
+ if(cpu.MaxClockMHz)cards.push(['التردد الأقصى المعلن',`${cpu.MaxClockMHz} MHz`]);
+ if(cpu.LoadPercent!==null&&cpu.LoadPercent!==undefined)cards.push(['استخدام CPU وقت أخذ العينة',`${cpu.LoadPercent}% (قراءة لحظية)`]);
+ cards.push(['RAM الإجمالية',bytes(totalRam||c.TotalPhysicalMemoryBytes)]);
+ cards.push(['عدد شرائح RAM',String(ram.length)]);
+ if(ram.length){
+   const speeds=ram.map(x=>Number(x.ConfiguredClockSpeed||x.SpeedMHz)).filter(x=>x>0);
+   if(speeds.length)cards.push(['سرعات الشرائح',speeds.join(' / ')+' MHz']);
+   if(new Set(speeds).size>1)add('info','شرائح RAM تعمل بسرعات معلنة مختلفة؛ قد يضبط النظام السرعة على قيمة مشتركة، وهذا ليس دليلاً وحده على عطل.');
+ }
+ cards.push(['كرت الشاشة',gpu.map(x=>x.Name).filter(Boolean).join(' / ')||'غير متوفر']);
+ cards.push(['Windows',`${o.Caption||''} ${o.Version||''} (Build ${o.BuildNumber||'—'})`]);
+ cards.push(['BIOS',`${r.bios?.SMBIOSBIOSVersion||'غير متوفر'} — ${r.bios?.Manufacturer||''}`]);
+ if(!o.Caption)add('info','تعذر الحصول على اسم إصدار Windows من التقرير.');
+ if(cpu.LoadPercent!==null&&cpu.LoadPercent!==undefined&&Number(cpu.LoadPercent)>85)add('info',`استخدام المعالج كان مرتفعاً (${cpu.LoadPercent}%) لحظة جمع التقرير؛ أعد الفحص بعد إغلاق البرامج الثقيلة قبل الاستنتاج.`);
+ disks.forEach((d,i)=>{
+   cards.push([`قرص فعلي ${i+1}`,`${d.Model||'غير معروف'} — ${bytes(d.SizeBytes)} — ${d.Status||'الحالة غير متاحة'}`]);
+   if(d.Status && !/^(ok|healthy|موافق)$/i.test(String(d.Status).trim()))add('warn',`Windows يعرض حالة غير اعتيادية للقرص ${d.Model||i+1}: ${d.Status}. افحصه بأداة الشركة المصنّعة.`);
+ });
+ physical.forEach((d,i)=>{
+   cards.push([`Physical Disk ${i+1}`,`${d.FriendlyName||'غير معروف'} — ${d.MediaType||'نوع غير معروف'} — Health: ${d.HealthStatus||'غير متاح'}`]);
+   if(d.HealthStatus && !/^healthy$/i.test(String(d.HealthStatus).trim()))add('warn',`حالة القرص ${d.FriendlyName||i+1} ليست Healthy حسب Windows: ${d.HealthStatus}.`);
+   if(d.OperationalStatus && !/(^|,\s*)(ok|healthy|online)(\s*,|$)/i.test(String(d.OperationalStatus)))add('warn',`حالة التشغيل للقرص ${d.FriendlyName||i+1}: ${d.OperationalStatus}.`);
+ });
+ const smart=r.smartPrediction||[];
+ if(smart.length){
+   cards.push(['حالة SMART التنبؤية',`${smart.length} سجل من Windows`]);
+   smart.forEach((d,i)=>{if(d.PredictFailure===true)add('warn',`تحذير SMART: أبلغ تعريف التخزين عن احتمال فشل قرص (السجل ${i+1}). انسخ بياناتك احتياطياً وافحص القرص بأداة الشركة المصنّعة.`);});
+   if(!smart.some(d=>d.PredictFailure===true))add('info','لم تُبلغ سجلات SMART المتاحة عن فشل متنبأ به؛ هذا لا يستبعد الأعطال أو القطاعات التالفة.');
+ } else add('info','لم تتوفر بيانات SMART التنبؤية من تعريف التخزين في هذا الجهاز.');
+ volumes.forEach(v=>{
+   const size=Number(v.SizeBytes),free=Number(v.FreeBytes),pct=size>0&&Number.isFinite(free)?free/size*100:null;
+   cards.push([`المساحة ${v.DeviceID||''}`,`${bytes(v.FreeBytes)} متاحة من ${bytes(v.SizeBytes)}${pct!==null?' ('+pct.toFixed(1)+'%)':''}`]);
+   if(pct!==null&&pct<10)add('warn',`المساحة الحرة في ${v.DeviceID||'القسم'} منخفضة جداً (${pct.toFixed(1)}%). حرّر مساحة قبل اختبار الجهاز.`);
+   else if(pct!==null&&pct<20)add('info',`المساحة الحرة في ${v.DeviceID||'القسم'} أقل من 20% (${pct.toFixed(1)}%). يُفضّل توفير مساحة إضافية.`);
+ });
+ (r.problemDevices||[]).forEach(d=>add('warn',`جهاز في Windows لديه رمز خطأ ${d.ErrorCode}: ${d.Name||d.PNPDeviceID||'جهاز غير معروف'}. تحقق من التعريف والجهاز المرتبط.`));
+ (r.networkAdapters||[]).forEach((n,i)=>cards.push([`محول شبكة ${i+1}`,`${n.Name||'غير معروف'} — ${n.Speed?Math.round(Number(n.Speed)/1000000)+' Mbps':'السرعة غير متاحة'}`]));
+ (r.diagnosticDevices||[]).forEach(d=>{
+   if(d.ErrorCode!==null&&d.ErrorCode!==undefined&&Number(d.ErrorCode)!==0)add('warn',`الجهاز ${d.Name||'غير معروف'} (${d.PNPClass||'فئة غير معروفة'}) لديه رمز خطأ ${d.ErrorCode}.`);
+ });
+ (r.disks||[]).forEach(d=>{if(d.PredictFailure===true)add('warn',`قرص ${d.Model||'غير معروف'} أبلغ Windows عن احتمال فشل متنبأ به (PredictFailure). انسخ بياناتك وافحصه بأداة الشركة المصنّعة.`);});
+ const driverList=r.drivers||[];
+ if(driverList.length){cards.push(['تعريفات الأجهزة المجمعة',String(driverList.length)+' تعريفاً']);const unsigned=driverList.filter(d=>d.IsSigned===false);if(unsigned.length)add('info',`عُثر على ${unsigned.length} تعريفات غير موقعة ضمن القائمة المحدودة؛ تحقق من مصدرها وتوافقها قبل الحكم عليها.`);}else add('info','لم تتوفر قائمة تعريفات الأجهزة الموقعة من Windows.');
+ const sysEvents=r.recentSystemErrors||[];
+ if(sysEvents.length){cards.push(['أحداث النظام الحرجة/الأخطاء خلال 7 أيام',String(sysEvents.length)]);sysEvents.slice(0,12).forEach(e=>add('info',`حدث Windows ${e.LevelDisplayName||''} — ${e.ProviderName||'مصدر غير معروف'} (ID ${e.Id??'—'}): ${String(e.Message||'').slice(0,180)}`));}else cards.push(['أحداث النظام الحرجة/الأخطاء خلال 7 أيام','لم تُرجع أحداثاً أو تعذر الوصول إلى السجل']);
+ const design=Number(bat.static?.[0]?.DesignedCapacity),full=Number(bat.fullCharge?.[0]?.FullChargedCapacity);
+ if(Number.isFinite(design)&&Number.isFinite(full)&&design>0&&full>0&&full<=design*1.2){
+   const health=Math.round(full/design*100),wear=Math.max(0,100-health);
+   cards.push(['صحة البطارية التقديرية',`${health}% (السعة الحالية / التصميمية)`]);
+   cards.push(['تآكل البطارية التقديري',`${wear}%`]);
+   if(health<70)add('warn',`سعة البطارية المقدّرة نحو ${health}% من سعتها التصميمية؛ اطلب اختبار تشغيل فعلياً دون شاحن.`);
+   else if(health<85)add('info',`سعة البطارية المقدّرة نحو ${health}%؛ توجد درجة تآكل تستحق أخذها في الحسبان.`);
+ } else cards.push(['صحة البطارية','بيانات السعة غير متاحة أو غير صالحة للحساب؛ لا يمكن الحكم على البطارية.']);
+ const cycles=bat.cycleCount?.[0]?.CycleCount;
+ if(cycles!==undefined&&cycles!==null&&Number(cycles)>0)cards.push(['دورات البطارية',String(cycles)]);
+ else if(cycles===0)add('info','عداد دورات البطارية أعاد صفراً؛ قد يكون غير مدعوم أو غير مبلّغ عنه، ولا يُعد إثباتاً أن البطارية جديدة.');
+ reliability.forEach(x=>{
+   const temp=Number(x.TemperatureCelsius);
+   if(x.TemperatureCelsius!==null&&x.TemperatureCelsius!==undefined&&Number.isFinite(temp)){
+     cards.push([`حرارة ${x.FriendlyName}`,`${temp} °C (حساس القرص إن توفر)`]);
+     if(temp>=60)add('warn',`حرارة القرص ${x.FriendlyName} مرتفعة (${temp}°C) في عينة التقرير؛ أعد القياس بعد استقرار الجهاز.`);
+     else if(temp>=55)add('info',`حرارة القرص ${x.FriendlyName} بلغت ${temp}°C؛ راقبها أثناء الاستخدام.`);
+   }
+   ['ReadErrorsTotal','WriteErrorsTotal'].forEach(k=>{const n=Number(x[k]);if(Number.isFinite(n)&&n>0)add('warn',`عداد ${k==='ReadErrorsTotal'?'أخطاء القراءة':'أخطاء الكتابة'} غير صفري للقرص ${x.FriendlyName}: ${n}. يلزم فحص إضافي ونسخ احتياطي.`);});
+   if(x.Wear!==null&&x.Wear!==undefined&&Number.isFinite(Number(x.Wear)))cards.push([`تآكل/استهلاك ${x.FriendlyName}`,String(x.Wear)+' (حسب تعريف القرص؛ قد يختلف المعنى)']);
+   if(x.PowerOnHours!==null&&x.PowerOnHours!==undefined&&Number.isFinite(Number(x.PowerOnHours)))cards.push([`ساعات تشغيل ${x.FriendlyName}`,String(x.PowerOnHours)+' ساعة']);
+ });
+ if(!reliability.length)add('info','لم تُرجع واجهة Windows عدادات موثوقية القرص؛ لا يعني ذلك أن القرص خالٍ من الأخطاء.');
+ const thermal=r.thermalZones||[];
+ if(thermal.length)add('info','تتوفر قراءات ACPI حرارية، لكنها لا تحدد بالضرورة حرارة CPU أو GPU؛ لم نستخدمها للحكم على حرارة المعالج.');
+ if(!findings.length)add('good','لم تظهر مؤشرات تحذير واضحة في البيانات المتاحة. هذا لا يثبت سلامة الجهاز، والفحوصات غير المتاحة تبقى غير محسومة.');
+ const levelText={warn:'تحذير',info:'ملاحظة',good:'لا توجد مؤشرات واضحة'};
+ $('windowsResult').innerHTML=cards.map(([k,v])=>`<div class="win-item"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')+
+   `<div class="win-findings"><h3>التحليل العميق — ${findings.length} نتيجة</h3>${findings.map(f=>`<div class="win-finding ${f.level==='good'?'good':f.level==='info'?'info':''}"><b>${levelText[f.level]}:</b> ${esc(f.text)}</div>`).join('')}</div>`;
+ $('windowsStatus').textContent=`تم استيراد التقرير وتحليله. ${findings.filter(f=>f.level==='warn').length} تحذير و${findings.filter(f=>f.level==='info').length} ملاحظة.`;
+ $('windowsStatus').className='state '+(findings.some(f=>f.level==='warn')?'warn':'ok');
+ windowsReport={...r,findings};
+ update();
+}
+$('analyzePS').addEventListener('click',()=>{
+ const raw=$('psOutput').value.trim();if(!raw){$('windowsStatus').textContent='الصق نتيجة JSON أولاً.';return;}
+ try{const r=JSON.parse(raw);if(!r||r.schema!=='Rayan7.Tech.WindowsScan.v1')throw Error('بنية التقرير أو إصدار schema غير معروف.');renderWindows(r);}
+ catch(e){$('windowsStatus').textContent='تعذر تحليل JSON: '+e.message;$('windowsStatus').className='state warn';}
+});
+$('clearPS').addEventListener('click',()=>{$('psOutput').value='';$('windowsResult').innerHTML='';$('windowsStatus').textContent='تم مسح نتيجة Windows.';windowsReport=null;update();});
+
+document.querySelectorAll('[data-manual]').forEach(c=>c.addEventListener('change',()=>{const label=c.parentElement.textContent.trim();for(let i=issues.length-1;i>=0;i--){if(issues[i].endsWith(label))issues.splice(i,1);}if(!c.checked)issues.push('لم يتم تأكيد: '+label);update();}));
+function report(){
+ const browser=Object.entries(results).map(([k,v])=>`${k}: ${v.detail} [${v.ok?'اجتاز/ملاحظة إيجابية':'تحذير/غير متاح'}]`).join('\n')||'لا توجد نتائج متصفح.';
+ const manual=manualKeys.map(k=>{const c=document.querySelector(`[data-manual="${k}"]`);return `${c.checked?'مؤكد':'غير مؤكد'}: ${c.parentElement.textContent.trim()}`;}).join('\n');
+ const safeWindows=windowsReport?JSON.parse(JSON.stringify(windowsReport)):null;if(safeWindows){if(safeWindows.bios)delete safeWindows.bios.SerialNumber;(safeWindows.networkAdapters||[]).forEach(n=>delete n.MACAddress);(safeWindows.disks||[]).forEach(d=>{delete d.SerialNumber;delete d.PNPDeviceID;});(safeWindows.physicalDisks||[]).forEach(d=>delete d.SerialNumber);(safeWindows.problemDevices||[]).forEach(d=>delete d.PNPDeviceID);}const win=safeWindows?JSON.stringify(safeWindows,null,2):'لم يتم استيراد تقرير Windows.';
+ const batteryText=batteryReportData?`تقرير powercfg /batteryreport\nالسعة التصميمية: ${batteryReportData.design} mWh\nالسعة عند الشحن الكامل: ${batteryReportData.full} mWh\nالصحة التقديرية: ${batteryReportData.health.toFixed(1)}%\nالتآكل التقديري: ${batteryReportData.wear.toFixed(1)}%\nدورات الشحن: ${batteryReportData.cycles??'غير متاحة'}`:'لم يتم استيراد تقرير البطارية.';
+ const findings=windowsReport?.findings||[];
+ const findingsText=findings.length?findings.map(f=>`${f.level==='warn'?'تحذير':f.level==='good'?'إيجابي':'ملاحظة'}: ${f.text}`).join('\n'):'لا توجد نتائج تحليل Windows أو لم يتم استيراد التقرير.';
+ const w=window.open('','_blank');if(!w){window.print();return;}
+ w.document.write(`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>تقرير Rayan7.Tech</title><style>body{font-family:Tahoma,Arial;padding:28px;color:#20243a;line-height:1.8}h1{color:#7657d8}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Tahoma,Arial;border:1px solid #ddd;padding:14px;border-radius:8px}small{color:#666}</style><h1>Rayan7.Tech — تقرير فحص لابتوب</h1><p>التاريخ: ${new Date().toLocaleString('ar')}</p><h2>اكتمال خطوات الفحص: ${$('score').textContent}/100</h2><small>النسبة تقيس اكتمال خطوات الفحص فقط، ولا تمثل شهادة سلامة أو تشخيصاً هندسياً. البنود غير المفحوصة لا تُعد سليمة.</small><h3>نتائج اختبارات المتصفح</h3><pre>${esc(browser)}</pre><h3>الفحص اليدوي</h3><pre>${esc(manual)}</pre><h3>تقرير البطارية</h3><pre>${esc(batteryText)}</pre><h3>خلاصة التحليل والتنبيهات</h3><pre>${esc(findingsText)}</pre><h3>بيانات Windows الخام</h3><pre>${esc(win)}</pre><script>window.onload=()=>window.print()<\/script></html>`);
+ w.document.close();
+}
+$('reportBtn').onclick=report;$('reportBtn2').onclick=report;$('printTop').onclick=report;
+$('resetBtn').onclick=()=>{if(!confirm('هل تريد إعادة ضبط جميع نتائج الفحص؟'))return;Object.keys(results).forEach(k=>delete results[k]);issues.length=0;windowsReport=null;document.querySelectorAll('[data-manual]').forEach(c=>c.checked=false);document.querySelectorAll('.state').forEach(s=>{s.textContent='لم يتم الفحص';s.className='state';});['screen','keyboard','sound','camera','microphone'].forEach((k,i)=>setState(k,['اختبار بصري يدوي','اختبار تفاعلي','يتطلب تفاعلاً من المستخدم','يتطلب إذن الكاميرا','يتطلب إذن الميكروفون'][i]));$('psOutput').value='';batteryReportData=null;$('batteryReportFile').value='';$('batteryReportMetrics').hidden=true;$('batteryHealthBar').hidden=true;$('batteryReportStatus').textContent='بانتظار استيراد تقرير battery-report.html';$('batteryReportStatus').className='battery-status';$('windowsResult').innerHTML='';$('windowsStatus').textContent='لم يتم استيراد تقرير Windows بعد.';$('scanProgress').textContent='يشغّل الاختبارات الآمنة التي لا تحتاج إذناً أو تدخلاً.';$('runSafeScan').textContent='⚡ ابدأ الفحص التلقائي الشامل';update();};
+update();
+})();
+
+</script>
+</body>
+</html>
